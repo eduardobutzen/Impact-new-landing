@@ -1,0 +1,108 @@
+import re
+
+with open('d:/projetos/impact-landing/index.html', 'r', encoding='utf-8') as f:
+    content = f.read()
+
+translations = {
+    "Spurdo — CS2 Skinchanger with 800+ Skins & Friend Sync from $1.99 | 2025": "Spurdo — Skinchanger para CS2 com mais de 800 Skins e Sincronização de Amigos a partir de $1.99 | 2025",
+    "Marketplace": "Mercado",
+    "The right way to make the game better": "A maneira certa de melhorar o jogo",
+    "We provide safe and stable software focused on quality, convenience, and stealth, so you can play confidently and comfortably.": "Nós fornecemos um software seguro e estável focado em qualidade, conveniência e discrição, para que você possa jogar com confiança e conforto.",
+    "Join us today!": "Junte-se a nós hoje!",
+    "Just a couple of clicks separate us, so let's play together!": "Apenas alguns cliques nos separam, então vamos jogar juntos!",
+    "Join Us!": "Junte-se a nós!",
+    "Join us!": "Junte-se a nós!",
+    "Focus on what matters": "Foque no que importa",
+    "We create the safest product possible, always protecting your account from bans!": "Criamos o produto mais seguro possível, sempre protegendo sua conta de banimentos!",
+    "Trusted by many": "Confiado por muitos",
+    "&gt; 8,000 users": "&gt; 8.000 usuários",
+    "&gt; 12 influencers": "&gt; 12 influenciadores",
+    "> 8,000 users": "> 8.000 usuários",
+    "> 12 influencers": "> 12 influenciadores",
+    "We care about you": "Nós nos importamos com você",
+    "Our developers will do everything to make your gaming experience as pleasant as possible!": "Nossos desenvolvedores farão de tudo para tornar a sua experiência de jogo a mais agradável possível!",
+    "User-friendly interface": "Interface amigável",
+    "A well-designed and beautiful interface for your convenience": "Uma interface bonita e bem projetada para a sua conveniência",
+    "Security-focused": "Foco em segurança",
+    "Cutting-edge protection technology to minimize the risk of bans": "Tecnologia de proteção de ponta para minimizar o risco de banimentos",
+    "Stability": "Estabilidade",
+    "We rely on the rock-solid stability of our software": "Contamos com a estabilidade inabalável do nosso software",
+    "Customize your game": "Personalize o seu jogo",
+    "No more spending on expensive skins — get any skins for free and without limits": "Chega de gastar com skins caras — consiga qualquer skin de graça e sem limites",
+    "Custom skins": "Skins personalizadas",
+    "Not only can you get any skin in the game, but you can also play with new custom skins from our team": "Você não só pode conseguir qualquer skin no jogo, mas também pode jogar com novas skins personalizadas da nossa equipe",
+    "Unlock all features": "Desbloquear todos os recursos",
+    "Customize the game for yourself": "Personalize o jogo do seu jeito",
+    "Our inventory changer unlocks unlimited possibilities to personalize your gaming style": "Nosso modificador de inventário desbloqueia possibilidades ilimitadas para personalizar o seu estilo de jogo",
+    "Cases & Contracts Opening": "Abertura de Caixas e Contratos",
+    "Custom Skins & Agents": "Skins e Agentes Personalizados",
+    "Sync with Friends": "Sincronização com Amigos",
+    "Make your game better!": "Melhore o seu jogo!",
+    "No need to wait or hesitate! Just a few clicks away from the best way to improve your game": "Não precisa esperar ou hesitar! A poucos cliques da melhor maneira de melhorar o seu jogo",
+    "Tariff Plans": "Planos de Assinatura",
+    "How much does a subscription to our inventory changer cost?": "Quanto custa uma assinatura do nosso modificador de inventário?",
+    "Starter": "Iniciante",
+    "Ideal for getting familiar with our product": "Ideal para se familiarizar com o nosso produto",
+    "Inventory Changer": "Modificador de Inventário",
+    "Priority Support": "Suporte Prioritário",
+    "Early Updates": "Atualizações Antecipadas",
+    "/ 14 days": "/ 14 dias",
+    "Select": "Selecionar",
+    "Most popular": "Mais popular",
+    "Monthly": "Mensal",
+    "Most popular subscription plan": "O plano de assinatura mais popular",
+    "/ 30 days": "/ 30 dias",
+    "Quarterly": "Trimestral",
+    "Best value for money": "Melhor custo-benefício",
+    "/ 90 days": "/ 90 dias",
+    "Half-Yearly": "Semestral",
+    "/ 180 days": "/ 180 dias",
+    "Maximum savings": "Máxima economia",
+    "Advanced": "Avançado",
+    "/ 365 days": "/ 365 dias",
+    "But there's something we": "Mas tem algo que",
+    "kept from you": "escondemos de você",
+    "What functionality did we hide": "Que funcionalidade nós escondemos?",
+    "The very one that allows you to maintain an advantage over any opponent": "Exatamente aquela que permite a você manter uma vantagem sobre qualquer oponente",
+    "On-Screen Information": "Informações na Tela",
+    "All critical information will be easily accessible. From player visuals to bomb timers and even chicken boxes.": "Todas as informações críticas estarão facilmente acessíveis. De visualização de jogadores a cronômetros de bomba e até caixas de galinhas.",
+    "Semi-Rage Features": "Recursos Semi-Rage",
+    "Gain a noticeable advantage. Our features are designed for effective domination, but you decide how aggressively to play.": "Ganhe uma vantagem notável. Nossos recursos são projetados para dominar efetivamente, mas você decide quão agressivamente quer jogar.",
+    "Legit Aimbot": "Aimbot Legítimo",
+    "A feature that helps you aim more accurately, mimicking natural player movements. Play in a way that looks as realistic as possible to avoid suspicion.": "Um recurso que ajuda você a mirar com mais precisão, imitando movimentos naturais de jogadores. Jogue de uma forma que pareça a mais realista possível para evitar suspeitas.",
+    "Other Features": "Outros Recursos",
+    "Our software isn't limited to visuals and aimbot. There are various supporting features, from auto-accepting games to auto-bunnyhop.": "Nosso software não se limita a visuais e aimbot. Existem vários recursos de suporte, desde aceitar partidas automaticamente até auto-bunnyhop.",
+    "And much more.": "E muito mais.",
+    " We covered the main features, but don't forget that we also have the bright side =)": " Nós cobrimos os recursos principais, mas não se esqueça de que também temos o lado bom =)",
+    "External Product": "Produto Externo",
+    "It's hard to believe that such high-quality software can be so affordable": "É difícil acreditar que um software de tão alta qualidade possa ser tão acessível",
+    "Answering Your Questions": "Respondendo às Suas Perguntas",
+    "What gaming advantages will I get?": "Quais vantagens no jogo eu terei?",
+    "With Spurdo External you get ESP (player visuals, bomb timer), Legit Aimbot for natural-looking aim assistance, triggerbot, semi-rage features, and auto-bunnyhop — all designed to give you a real edge while staying under the radar.": "Com o Spurdo External você ganha ESP (visuais de jogadores, cronômetro de bomba), Aimbot Legítimo para auxílio de mira de aparência natural, triggerbot, recursos semi-rage e auto-bunnyhop — tudo projetado para dar a você uma vantagem real enquanto se mantém discreto.",
+    "How high is the risk of getting banned?": "Qual é o risco de ser banido?",
+    "We use cutting-edge protection technology. With 8,000+ users and consistent operation since 2025, our team continuously updates our anti-detection methods to keep your account safe.": "Nós usamos tecnologia de proteção de ponta. Com mais de 8.000 usuários e operação consistente desde 2025, nossa equipe atualiza continuamente nossos métodos anti-detecção para manter sua conta segura.",
+    "Is it easy to use for beginners?": "É fácil de usar para iniciantes?",
+    "Absolutely! Spurdo was designed with simplicity in mind. Our user-friendly interface makes setup and configuration straightforward even for first-time users. Support is available 24/7 if you need any help.": "Absolutamente! O Spurdo foi projetado pensando na simplicidade. Nossa interface amigável torna a instalação e configuração diretas até mesmo para usuários de primeira viagem. O suporte está disponível 24/7 se você precisar de ajuda.",
+    "FOR USERS": "PARA USUÁRIOS",
+    "INFORMATION": "INFORMAÇÃO",
+    "Terms of Use": "Termos de Uso",
+    "Privacy Policy": "Política de Privacidade",
+    "Cookie Policy": "Política de Cookies",
+    "Refund Policy": "Política de Reembolso",
+    "CONTACTS": "CONTATOS",
+    "Official Resellers": "Revendedores Oficiais",
+    "pt": "pt-BR",
+    "en": "pt-BR"
+}
+
+# Apply string replacements
+for eng, pt in translations.items():
+    content = content.replace(eng, pt)
+
+# Update HTML lang tag
+content = re.sub(r'lang="en"', 'lang="pt-BR"', content)
+
+with open('d:/projetos/impact-landing/index.html', 'w', encoding='utf-8') as f:
+    f.write(content)
+
+print("Translation completed.")

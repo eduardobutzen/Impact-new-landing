@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>impact.pm</title>
+  <link rel="icon" type="image/png" href="https://impact.pm/forum/data/assets/logo/impact_v3_logo_loader.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #f8fafc; overflow-x: hidden; }
+    body { background: transparent; color: #0f172a; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.5; position: relative; z-index: 0; overflow-x: hidden; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* Layout */
+    .container { max-width: 1184px; margin: 0 auto; padding: 0 1rem; }
+    .container-lg { max-width: 1760px; margin: 0 auto; padding: 0 1rem; }
+
+    /* Header */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 12px 16px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      background: rgba(15,15,15,0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .header-inner { max-width: 1184px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .header-left { display: flex; align-items: center; gap: 4rem; }
+    .logo img { height: 32px; width: auto; }
+    nav ul { display: flex; gap: 0.75rem; align-items: center; }
+    nav li { display: flex; align-items: center; }
+    nav a { color: rgba(255,255,255,0.6); font-size: 1rem; font-weight: 500; transition: color 0.15s; }
+    nav a:hover { color: #fff; }
+    nav .sep { color: rgba(255,255,255,0.2); margin-left: 0.75rem; }
+    .lang-btns { display: flex; gap: 0.5rem; }
+    .lang-btn { padding: 4px 8px; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; background: transparent; font-size: 0.875rem; font-weight: 500; color: #fff; transition: background 0.15s; }
+    .lang-btn:hover { background: rgba(255,255,255,0.06); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 12px 14px; border-radius: 8px; font-size: 1rem; font-weight: 500; border: 1px solid transparent; transition: background 0.15s; cursor: pointer; }
+    .btn-blue { background: #3F87E5; color: #fff; border-color: rgba(255,255,255,0.04); }
+    .btn-blue:hover { background: rgba(63,135,229,0.95); }
+    .btn-gray { background: #D9D9D9; color: #fff; border-color: rgba(255,255,255,0.04); }
+    .btn-gray:hover { background: rgba(217,217,217,0.95); }
+    .btn-dark { background: #242424; color: #fff; border-color: rgba(255,255,255,0.04); }
+    .btn-dark:hover { background: rgba(36,36,36,0.95); }
+    .btn-blue { background: #3F87E5; color: #fff; border-color: rgba(255,255,255,0.04); }
+    .btn-blue:hover { background: rgba(63,135,229,0.95); }
+    .btn-full { width: 100%; }
+
+    /* Hero Section */
+    .hero-section { margin-top: 75px; padding: 0 1rem; }
+    @media(min-width: 1024px) { .hero-section { margin-top: 8.75rem; } }
+    .hero-inner { max-width: 1760px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; position: relative; box-sizing: content-box; }
+    @media(min-width: 768px) { .hero-inner { grid-template-columns: 1fr 1fr; gap: 6rem; } }
+    @media(min-width: 1024px) { .hero-inner { gap: 14rem; } }
+    .hero-text { display: flex; flex-direction: column; gap: 1rem; padding-left: 1rem; }
+    @media(min-width: 1024px) { .hero-text { gap: 2rem; } }
+    .hero-title { font-size: 32px; font-weight: 500; color: #fff; }
+    @media(min-width: 1024px) { .hero-title { font-size: 80px; line-height: 1.0; } }
+    .hero-subtitle { font-size: 0.875rem; font-weight: 500; color: rgba(255,255,255,0.6); }
+    @media(min-width: 1024px) { .hero-subtitle { font-size: 1.125rem; } }
+    .hero-cta {
+      position: relative; display: flex; flex-direction: column; padding: 20px; border-radius: 16px;
+      background: linear-gradient(to left, rgba(63,135,229,0), rgba(63,135,229,0.1));
+      border: 1px solid rgba(63,135,229,0.5);
+      margin-top: 2rem;
+    }
+    @media(min-width: 1024px) { .hero-cta { margin-top: 2.5rem; } }
+    .hero-cta h3 { font-size: 1.125rem; font-weight: 500; }
+    .hero-cta p { margin-top: 0.75rem; font-size: 1rem; color: rgba(255,255,255,0.6); }
+    .hero-cta .btn { margin-top: 20px; }
+    .hero-stats { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; width: 100%; max-width: 800px; }
+    @media(min-width: 1024px) { .hero-stats { flex-direction: row; margin-top: 7rem; } }
+    .hero-stat { display: flex; flex-direction: column; gap: 1rem; flex: 1; }
+    .hero-stat-label { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.6); font-size: 0.875rem; font-weight: 500; }
+    @media(min-width: 1024px) { .hero-stat-label { font-size: 1rem; } }
+    .hero-stat-label svg { width: 16px; height: 16px; flex-shrink: 0; }
+    @media(min-width: 1024px) { .hero-stat-label svg { width: 18px; height: 18px; } }
+    .hero-stat-nums p { font-size: 1rem; font-weight: 500; }
+    @media(min-width: 1024px) { .hero-stat-nums p { font-size: 1.5rem; } }
+    .hero-image-col { position: relative; display: flex; justify-content: center; align-items: flex-start; }
+    .hero-img { width: 100%; max-width: 700px; object-fit: contain; object-position: top right; border-radius: 24px; }
+
+    /* Section common */
+    .section { padding: 0 1rem; margin-top: 4rem; }
+    @media(min-width: 1024px) { .section { margin-top: 8rem; } }
+    .section-title { font-size: 1.125rem; font-weight: 500; text-align: center; }
+    @media(min-width: 1024px) { .section-title { font-size: 1.5rem; } }
+    .section-sub { font-size: 0.875rem; text-align: center; margin-top: 0.75rem; color: rgba(255,255,255,0.6); max-width: 500px; margin-left: auto; margin-right: auto; }
+    @media(min-width: 1024px) { .section-sub { font-size: 1rem; margin-top: 1rem; } }
+    .section-cta { text-align: center; margin-top: 2rem; }
+
+    /* We Care blocks */
+    .care-grid { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    @media(min-width: 1024px) { .care-grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(2, auto); gap: 1rem; margin-top: 3rem; } }
+    .care-block { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; border-radius: 20px; background: #1a1a1a; overflow: hidden; }
+    @media(min-width: 1024px) {
+      .care-block:nth-child(1) { grid-column: span 2; grid-row: 1; }
+      .care-block:nth-child(2) { grid-column: span 2; grid-row: 1; background: #3F87E5; }
+      .care-block:nth-child(3) { grid-column: span 2; grid-row: 1; }
+      .care-block:nth-child(4) { grid-column: span 3; grid-row: 2; }
+      .care-block:nth-child(5) { grid-column: span 3; grid-row: 2; }
+    }
+    .care-block svg { width: 32px; height: 32px; color: #fff; }
+    .care-block.blue svg { color: #fff; }
+    .care-block h3 { font-size: 1.125rem; font-weight: 500; text-align: center; margin-top: 24px; }
+    .care-block p { font-size: 1rem; text-align: center; margin-top: 16px; color: rgba(255,255,255,0.6); }
+    .care-block.blue h3 { color: #fff; }
+    .care-block.blue p { color: rgba(255,255,255,0.6); }
+
+    /* Customize section */
+    .compare-wrap { position: relative; width: 100%; height: 400px; overflow: hidden; border-radius: 24px; background: #1a1a1a; margin-top: 2rem; max-width: 55.5rem; margin-left: auto; margin-right: auto; }
+    @media(min-width: 1024px) { .compare-wrap { height: 500px; } }
+    .compare-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .compare-after {
+      position: absolute; top: 0; left: 0; width: 52.5%; height: 100%; overflow: hidden;
+    }
+    .compare-after img { width: calc(100% / 0.525); height: 100%; object-fit: cover; object-position: left; }
+    .compare-divider {
+      position: absolute; top: 0; left: calc(52.5% - 1px); width: 2px; height: 100%;
+      background: rgba(255,255,255,0.7); z-index: 2;
+    }
+    .tab-bar { display: flex; gap: 0.25rem; padding: 4px; border-radius: 128px; background: #242424; margin-top: 24px; overflow-x: auto; }
+    .tab { padding: 8px 12px; border-radius: 128px; cursor: pointer; font-size: 1rem; font-weight: 500; color: rgba(255,255,255,0.6); white-space: nowrap; transition: background 0.15s, color 0.15s; border: none; background: transparent; font-family: inherit; }
+    .tab.active { background: #3F87E5; color: #fff; }
+    .customize-cta {
+      position: relative; display: flex; flex-direction: column; align-items: center; padding: 20px; border-radius: 16px;
+      border: 1px solid rgba(63,135,229,0.5); margin-top: 40px; max-width: 512px; margin-left: auto; margin-right: auto;
+      background: linear-gradient(to bottom, rgba(63,135,229,0), rgba(63,135,229,0.1));
+    }
+    .customize-cta h3 { font-size: 1.125rem; font-weight: 500; text-align: center; }
+    .customize-cta p { margin-top: 12px; font-size: 1rem; text-align: center; color: rgba(255,255,255,0.6); }
+    .customize-cta .btn { margin-top: 20px; }
+
+    /* Pricing - light */
+    .pricing-grid { display: none; gap: 1rem; margin-top: 2rem; }
+    @media(min-width: 1024px) { .pricing-grid { display: flex; gap: 1rem; margin-top: 3rem; } }
+    .price-card {
+      position: relative; display: flex; flex-direction: column; border-radius: 16px; padding: 8px;
+      max-width: 20rem; width: 100%; height: 22.5rem;
+      background: #1a1a1a; color: #fff;
+    }
+    .price-card.featured-blue { border: 1px solid rgb(59,130,246); background: rgb(30,58,138); }
+    .price-card.featured-blue { border: 1px solid rgb(59,130,246); background: rgb(239,246,255); }
+    .price-card-inner { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+    .price-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      padding: 4px 12px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; color: #fff; white-space: nowrap;
+    }
+    .price-badge.blue { background: rgb(59,130,246); }
+    .price-badge.blue { background: rgb(59,130,246); }
+    .price-name { font-size: 1rem; color: #fff; }
+    .price-desc { font-size: 1rem; color: rgba(255,255,255,0.6); }
+    .price-features { margin-top: 20px; font-size: 1rem; display: flex; flex-direction: column; gap: 4px; }
+    .price-features .blurred { filter: blur(1.5px); color: rgba(255,255,255,0.3); }
+    .price-amount { display: flex; align-items: center; gap: 0.5rem; margin-top: auto; padding: 4px 12px; font-size: 32px; font-weight: 500; }
+    .price-amount span { font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.6); }
+    .price-card .btn { margin-top: 1rem; }
+
+    /* Dark section - triangle divider + dark bg */
+    .dark-divider {
+      position: relative; background: transparent; margin-top: 180px;
+    }
+    .dark-divider::before {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      border-left: 50vw solid transparent; border-right: 50vw solid transparent;
+      border-bottom: 40px solid #1a1a1a;
+    }
+    @media(min-width: 1024px) { .dark-divider::before { border-bottom-width: 80px; } }
+
+    .dark-section { background: #0F0F0F; padding-bottom: 2rem; padding-left: 1rem; padding-right: 1rem; }
+    @media(min-width: 1024px) { .dark-section { padding-bottom: 8rem; } }
+    .dark-inner { max-width: 1184px; margin: 0 auto; padding-top: 80px; }
+
+    .dark-headline { font-size: 40px; font-weight: 500; text-align: center; color: #fff; }
+    @media(min-width: 1024px) { .dark-headline { font-size: 80px; } }
+    .dark-headline .dim { color: #fff; }
+    .dark-headline .accent { color: #fff; position: relative; display: inline-block; }
+
+    .dark-section .section-title { color: #fff; }
+    .dark-section .section-sub { color: rgba(255,255,255,0.6); }
+
+    /* Feature cards dark */
+    .feature-rows { display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem; }
+    @media(min-width: 1024px) { .feature-rows { margin-top: 3rem; } }
+    .feature-row { display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+    @media(min-width: 1024px) { .feature-row { flex-direction: row; } }
+    .feature-card { display: flex; flex-direction: column; align-items: center; gap: 3rem; width: 100%; }
+    @media(min-width: 1024px) { .feature-card { flex-direction: row; align-items: center; gap: 4rem; } }
+    .feature-card.reverse { }
+    @media(min-width: 1024px) { .feature-card.reverse { flex-direction: row-reverse; } }
+    .feature-card img { flex-shrink: 0; width: 16rem; height: 20rem; object-fit: contain; }
+    .feature-card .feature-text { text-align: center; }
+    @media(min-width: 1024px) { .feature-card .feature-text { text-align: center; } }
+    .feature-card h3 { font-size: 1rem; font-weight: 500; color: #fff; }
+    @media(min-width: 1024px) { .feature-card h3 { font-size: 1.25rem; } }
+    .feature-card p { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin-top: 12px; max-width: 500px; }
+    @media(min-width: 1024px) { .feature-card p { font-size: 1rem; } }
+
+    /* Dark pricing */
+    .dark-pricing-grid { display: none; gap: 1rem; margin-top: 2rem; }
+    @media(min-width: 1024px) { .dark-pricing-grid { display: flex; gap: 1rem; margin-top: 3rem; } }
+    .dark-price-card {
+      position: relative; display: flex; flex-direction: column; border-radius: 16px; padding: 8px;
+      max-width: 20rem; width: 100%; height: 22.5rem;
+      background: linear-gradient(to bottom, #1A1A1A, #121212); color: #fff;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .dark-price-card.featured-blue { border-color: rgba(255,255,255,0.06); background: linear-gradient(to bottom, rgba(63,135,229,0.1), transparent), linear-gradient(to bottom, #1A1A1A, #121212); }
+    .dark-price-card.featured-blue { border-color: rgba(255,255,255,0.06); background: linear-gradient(to bottom, rgba(63,135,229,0.1), transparent), linear-gradient(to bottom, #1A1A1A, #121212); }
+    .dark-price-card .price-card-inner { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+    .dark-price-card .price-name { color: #fff; }
+    .dark-price-card .price-desc { color: rgba(255,255,255,0.6); }
+    .dark-price-card .price-features { color: #fff; }
+    .dark-price-card .price-features .blurred { filter: blur(1.5px); color: rgba(255,255,255,0.15); }
+    .dark-price-card .price-amount { color: #fff; }
+    .dark-price-card .price-amount span { color: rgba(255,255,255,0.6); }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    @media(min-width: 1024px) { .faq-list { margin-top: 3rem; } }
+    .faq-item {
+      border-radius: 16px; overflow: hidden;
+      background: linear-gradient(to bottom, #1A1A1A, #121212);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .faq-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 20px; }
+    .faq-header p { font-size: 1rem; color: #fff; user-select: none; }
+    .faq-header svg { flex-shrink: 0; width: 24px; height: 24px; color: rgba(255,255,255,0.6); transition: transform 0.3s; }
+    .faq-item.open .faq-header svg { transform: rotate(180deg); }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; opacity: 0; padding: 0 20px; }
+    .faq-item.open .faq-body { max-height: 400px; opacity: 1; padding: 0 20px 20px; }
+    .faq-body p { font-size: 0.9375rem; color: rgba(255,255,255,0.6); }
+
+    /* Footer */
+    footer { background: #141414; padding: 2rem 1rem; }
+    @media(min-width: 640px) { footer { padding: 3rem; } }
+    @media(min-width: 1024px) { footer { padding: 4rem; } }
+    .footer-inner { max-width: 1184px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+    @media(min-width: 1024px) { .footer-inner { flex-direction: row; justify-content: space-between; gap: 0; } }
+    .footer-brand .logo-text { font-size: 32px; font-weight: 700; font-style: italic; }
+    .footer-brand .logo-text span:first-child { color: #fff; }
+    .footer-brand .logo-text span:last-child { color: #3F87E5; }
+    .footer-brand p { font-size: 1rem; color: rgba(255,255,255,0.6); margin-top: 12px; }
+    .footer-links { display: flex; flex-direction: column; gap: 2rem; }
+    @media(min-width: 1024px) { .footer-links { flex-direction: row; gap: 4rem; } }
+    .footer-col { display: flex; flex-direction: column; gap: 1rem; }
+    .footer-col-title { font-size: 0.875rem; font-weight: 500; color: rgba(255,255,255,0.6); }
+    .footer-col a { font-size: 1rem; color: #fff; transition: color 0.15s; display: block; }
+    .footer-col a:hover { color: rgba(255,255,255,0.8); }
+
+    /* Mobile pricing */
+    .pricing-mobile { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    @media(min-width: 1024px) { .pricing-mobile { display: none; } }
+    .price-card-mobile {
+      position: relative; border-radius: 16px; padding: 16px;
+      background: #1a1a1a; color: #fff;
+    }
+    .price-card-mobile.featured-blue { border: 1px solid rgb(59,130,246); background: rgb(30,58,138); }
+    .price-card-mobile.featured-blue { border: 1px solid rgb(59,130,246); background: rgb(239,246,255); }
+    .price-card-mobile .price-badge { position: static; transform: none; display: inline-block; margin-bottom: 8px; }
+    .price-card-mobile h3 { font-size: 1rem; font-weight: 500; }
+    .price-card-mobile .price-amount { font-size: 1.5rem; font-weight: 500; margin: 8px 0; }
+    .price-card-mobile .price-amount span { font-size: 0.875rem; font-weight: 300; color: rgba(255,255,255,0.6); }
+    .dark-pricing-mobile { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    @media(min-width: 1024px) { .dark-pricing-mobile { display: none; } }
+    .dark-price-card-mobile {
+      position: relative; border-radius: 16px; padding: 16px;
+      background: linear-gradient(to bottom, #1A1A1A, #121212); color: #fff;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .dark-price-card-mobile h3 { font-size: 1rem; font-weight: 500; }
+    .dark-price-card-mobile .price-amount { font-size: 1.5rem; font-weight: 500; margin: 8px 0; color: #fff; }
+    .dark-price-card-mobile .price-amount span { font-size: 0.875rem; font-weight: 300; color: rgba(255,255,255,0.6); }
+  
+    
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      border: 2px solid #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.15) #0a0a0a;
+    }
+
+    
+    
+    /* NOVO ESTILO: CARDS CLAROS */
+    .dark-price-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%) !important;
+      border: 1px solid #bfdbfe !important;
+      border-radius: 16px !important;
+      padding: 24px 28px !important;
+      color: #0f172a !important;
+      height: auto !important;
+      min-height: 24rem !important;
+    }
+    .dark-price-card.featured-blue {
+      border: 2px solid #3b82f6 !important;
+      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.2);
+    }
+    .dark-price-card .price-card-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .dark-price-card .price-name {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+    .dark-price-card .price-desc {
+      color: #64748b !important;
+    }
+    .dark-price-card .price-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: #334155 !important;
+      margin-top: 20px;
+    }
+    .dark-price-card .price-features .blurred {
+      color: rgba(15, 23, 42, 0.4) !important;
+      filter: blur(1.5px) !important;
+    }
+    .dark-price-card .price-amount {
+      color: #0f172a !important;
+      margin-top: auto !important;
+    }
+    .dark-price-card .price-amount span {
+      color: #64748b !important;
+    }
+    .dark-price-card .btn {
+      background: #3b82f6 !important;
+      color: #fff !important;
+      border-radius: 8px !important;
+      padding: 10px 22px !important;
+      border: none !important;
+      font-weight: 600 !important;
+      transition: background 0.2s;
+    }
+    .dark-price-card .btn:hover {
+      background: #2563eb !important;
+    }
+
+    .dark-section {
+      position: relative;
+      background: #0f0f0f !important;
+      color: #ffffff !important;
+      padding-bottom: 2rem;
+      z-index: 0;
+    }
+    .dark-section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('https://impact.pm/assets/img/bg_pattern.svg');
+      background-repeat: repeat;
+      background-position: center top;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .dark-section * {
+      /* Re-ensure dark theme text */
+    }
+    .dark-divider::before {
+      border-bottom: 40px solid #0f0f0f !important;
+    }
+
+    /* OVERRIDES PARA ELEMENTOS NA PARTE CLARA */
+    .care-block {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    }
+    .care-block h3, .care-block strong {
+      color: #0f172a !important;
+    }
+    .care-block p {
+      color: #64748b !important;
+    }
+    .compare-wrap {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+    }
+    .lang-btn {
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    .lang-btn:hover {
+      background: #f1f5f9 !important;
+    }
+    .btn-dark {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    }
+    .btn-dark:hover {
+      background: #f8fafc !important;
+      border-color: #94a3b8 !important;
+    }
+    .tab-bar {
+      background: #f1f5f9 !important;
+      border: 1px solid #e2e8f0 !important;
+      padding: 4px !important;
+    }
+    .tab {
+      color: #64748b !important;
+    }
+    .tab.active {
+      background: #3b82f6 !important;
+      color: #ffffff !important;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+    }
+    .header-inner a, .header-inner span.sep {
+      color: #475569 !important;
+    }
+    .header-inner a:hover {
+      color: #0f172a !important;
+    }
+    .logo {
+      /* filter removed */
+    }
+
+    /* CORREÇÕES EXTRAS DE TEXTO BRANCO NA PARTE CLARA */
+    .hero-title { color: #0f172a !important; }
+    .hero-subtitle { color: #475569 !important; }
+    .hero-cta { background: #ffffff !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important; }
+    .hero-cta h3 { color: #0f172a !important; }
+    .hero-cta p { color: #475569 !important; }
+    .hero-stat-label { color: #475569 !important; }
+    .hero-stat-label svg { color: #3b82f6 !important; }
+    .hero-stat-nums p { color: #0f172a !important; }
+
+    .section-title { color: #0f172a !important; }
+    .section-sub { color: #475569 !important; }
+    .dark-section .section-title { color: #ffffff !important; }
+    .dark-section .section-sub { color: rgba(255,255,255,0.6) !important; }
+
+    .care-block svg { color: #3b82f6 !important; }
+
+    /* CORREÇÃO DO CABEÇALHO PARA TEMA CLARO */
+    header {
+      background: rgba(255, 255, 255, 0.6) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+      border-bottom: none !important;
+    }
+
+    /* ESTILO DO CABEÇALHO QUANDO ESTÁ NA SEÇÃO ESCURA */
+    header {
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    header.dark-mode {
+      background: rgba(15, 15, 15, 0.6) !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5) !important;
+      border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+    }
+    header.dark-mode .header-inner a, header.dark-mode .header-inner span.sep {
+      color: rgba(255, 255, 255, 0.6) !important;
+    }
+    header.dark-mode .header-inner a:hover {
+      color: #ffffff !important;
+    }
+    header.header-inner a, header .header-inner span.sep {
+      transition: color 0.3s ease;
+    }
+
+    /* CORREÇÃO DO CARD CUSTOMIZE-CTA PARA TEMA CLARO */
+    .customize-cta {
+      background: linear-gradient(to top, #dbeafe 0%, #ffffff 70%) padding-box, linear-gradient(to top, #93c5fd 0%, #ffffff 70%) border-box !important;
+      border: 1px solid transparent !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    }
+    .customize-cta h3 { color: #0f172a !important; }
+    .customize-cta p { color: #475569 !important; }
+
+    /* SLIDER CSS */
+    .image-comparison-container {
+      --expose: 50%;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 24px;
+      overflow: hidden;
+      margin-top: 2rem;
+      background: #1a1a1a;
+      cursor: ew-resize;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+    .image-comparison-container img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .img-after-wrapper {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      clip-path: inset(0 calc(100% - var(--expose)) 0 0);
+      pointer-events: none;
+    }
+    .comparison-label {
+      position: absolute;
+      bottom: 1rem;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      pointer-events: none;
+      z-index: 5;
+      backdrop-filter: blur(4px);
+    }
+    .label-antes { left: 1rem; }
+    .label-depois { right: 1rem; }
+    .comparison-handle {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: var(--expose);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .handle-line {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 4px rgba(0,0,0,0.5);
+    }
+    .handle-circle {
+      position: relative;
+      width: 48px; height: 48px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      color: #3b82f6;
+    }
+    .handle-circle svg { width: 24px; height: 24px; }
+    .tab.active {
+      border: 2px solid #3b82f6 !important;
+      padding-top: 7px !important;
+      padding-bottom: 7px !important;
+    }
+
+    /* AJUSTE LARGURA E SOMBRA TAB BAR */
+    .tab-bar {
+      width: fit-content !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+    }
+</style>
+
+  <style id="dark-theme-overrides">
+    body.dark-theme, html.dark-theme {
+      background: #0f0f0f !important;
+      color: #ffffff !important;
+    }
+    body.dark-theme .hero-title,
+    body.dark-theme .section-title,
+    body.dark-theme .hero-stat-nums p,
+    body.dark-theme .care-block h3,
+    body.dark-theme .care-block strong {
+      color: #ffffff !important;
+    }
+    body.dark-theme .hero-subtitle,
+    body.dark-theme .section-sub,
+    body.dark-theme .hero-stat-label,
+    body.dark-theme .care-block p {
+      color: rgba(255, 255, 255, 0.6) !important;
+    }
+    body.dark-theme .hero-cta {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    body.dark-theme .care-block,
+    body.dark-theme .compare-wrap {
+      background: #1a1a1a !important;
+      border: 1px solid rgba(255,255,255,0.06) !important;
+      box-shadow: none !important;
+    }
+    body.dark-theme .tab-bar {
+      background: #242424 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    body.dark-theme .tab {
+      color: rgba(255, 255, 255, 0.6) !important;
+    }
+    body.dark-theme .tab.active {
+      background: #3F87E5 !important;
+      color: #fff !important;
+    }
+    body.dark-theme header {
+      background: rgba(15, 15, 15, 0.6) !important;
+      border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+      box-shadow: none !important;
+    }
+    body.dark-theme .header-inner a, body.dark-theme .header-inner span.sep {
+      color: rgba(255, 255, 255, 0.6) !important;
+    }
+    body.dark-theme .header-inner a:hover {
+      color: #ffffff !important;
+    }
+    body.dark-theme .lang-btn, body.dark-theme .btn-dark {
+      border: 1px solid rgba(255,255,255,0.06) !important;
+      background: #1a1a1a !important;
+      color: #fff !important;
+    }
+    body.dark-theme .lang-btn:hover, body.dark-theme .btn-dark:hover {
+      background: #242424 !important;
+    }
+
+    /* Fix customize-cta text */
+    body.dark-theme .customize-cta h3 { color: #ffffff !important; }
+    body.dark-theme .customize-cta p { color: rgba(255, 255, 255, 0.6) !important; }
+    
+    /* Revert pricing cards to dark */
+    body.dark-theme .dark-price-card {
+      background: linear-gradient(to bottom, #1a1a1a, #121212) !important;
+      border: 1px solid rgba(255,255,255,0.06) !important;
+      color: #ffffff !important;
+    }
+    body.dark-theme .dark-price-card.featured-blue {
+      background: linear-gradient(to bottom, rgba(59, 130, 246, 0.1), #121212) !important;
+      border: 1px solid #3b82f6 !important;
+    }
+    body.dark-theme .dark-price-card .price-name,
+    body.dark-theme .dark-price-card .price-amount {
+      color: #ffffff !important;
+    }
+    body.dark-theme .dark-price-card .price-desc,
+    body.dark-theme .dark-price-card .price-amount span {
+      color: rgba(255,255,255,0.6) !important;
+    }
+    body.dark-theme .dark-price-card .price-features {
+      color: rgba(255,255,255,0.8) !important;
+    }
+    body.dark-theme .dark-price-card .price-features .blurred {
+      color: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    /* Fix dark section contrast for triangle */
+    body.dark-theme .dark-section {
+      background: #161616 !important;
+    }
+
+    /* Fix triangle divider color in dark mode */
+    body.dark-theme .dark-divider::before {
+      border-bottom-color: #161616 !important;
+    }
+
+    body.dark-theme .customize-cta {
+      background: linear-gradient(to top, rgba(37, 99, 235, 0.15) 0%, #0f0f0f 70%) padding-box,
+                  linear-gradient(to top, rgba(59, 130, 246, 0.5) 0%, transparent 70%) border-box !important;
+      border: 1px solid transparent !important;
+      box-shadow: none !important;
+    }
+  </style>
+
+</head>
+
+
+
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="logo" href="/">
+        <img src="https://impact.pm/forum/data/assets/logo/impact_v3_logo_loader.png" alt="Logo" style="height: 32px; width: auto;">
+      </a>
+      <nav>
+        <ul>
+          <li><a href="/produtos">Produtos</a><span class="sep">•</span></li>
+          <li><a href="/forum">Fórum</a><span class="sep">•</span></li>
+          <li><a href="/suporte">Suporte</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="auth-btns" style="display: flex; gap: 1.5rem; margin-left: auto;">
+      <a href="/register"><button class="btn btn-blue" style="padding: 8px 16px; font-size: 0.875rem; border-radius: 8px; font-weight: 600;">Junte-se a nós</button></a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-inner container-lg">
+    <div class="hero-text">
+      <div>
+        <p class="hero-title">A maneira certa de melhorar o jogo</p>
+        <p class="hero-subtitle" style="margin-top:1rem;">Nós fornecemos um software seguro e estável focado em qualidade, conveniência e discrição, para que você possa jogar com confiança e conforto.</p>
+      </div>
+                  <div style="margin-top: 2.5rem; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+        <!-- Botões -->
+        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+          <a href="/profile" style="text-decoration: none;">
+            <button style="padding: 12px 28px; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; border: none; cursor: pointer; transition: background 0.2s; white-space: nowrap;" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='#2563eb'">
+              Junte-se a nós!
+            </button>
+          </a>
+          <button onclick="document.getElementById('personalize').scrollIntoView({ behavior: 'smooth' })" style="padding: 12px 28px; border-radius: 8px; background: transparent; color: #2563eb; font-size: 15px; font-weight: 600; border: 2px solid #2563eb; cursor: pointer; transition: background 0.2s; white-space: nowrap;" onmouseover="this.style.background='rgba(37, 99, 235, 0.08)'" onmouseout="this.style.background='transparent'">
+            Saiba mais
+          </button>
+        </div>
+
+        <!-- Trust Badges -->
+        <div style="display: flex; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span style="color: #64748b; font-size: 14px; font-weight: 500;">Anti-ban</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span style="color: #64748b; font-size: 14px; font-weight: 500;">+15.000 usuários</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span style="color: #64748b; font-size: 14px; font-weight: 500;">+12 influenciadores</span>
+          </div>
+        </div>
+      </div>
+          </div>
+    <div class="hero-image-col">
+      <img class="hero-img" src="https://impact.pm/assets/img/new_landing/personagem5_azul.png?v=3" alt="Hero Image" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- WE CARE ABOUT YOU -->
+<section class="section">
+  <div class="container">
+    <p class="section-title">Nós nos importamos com você</p>
+    <p class="section-sub">Nossos desenvolvedores farão de tudo para tornar a sua experiência de jogo a mais agradável possível!</p>
+    <div class="care-grid">
+      <div class="care-block">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 32px; height: 32px;">
+          <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h12a3 3 0 013 3v12a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm3-1.5a1.5 1.5 0 00-1.5 1.5v12a1.5 1.5 0 001.5 1.5h4.5V4.5H6zm7.5 0v15h4.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5h-4.5z" clip-rule="evenodd" />
+        </svg>
+        <h3>Interface amigável</h3>
+        <p>Uma interface bonita e bem projetada para a sua conveniência</p>
+      </div>
+      <div class="care-block">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 32px; height: 32px;">
+          <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08zm3.094 8.016a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+        </svg>
+        <h3>Foco em segurança</h3>
+        <p>Tecnologia de proteção de ponta para minimizar o risco de banimentos</p>
+      </div>
+      <div class="care-block">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 32px; height: 32px;"><path d="M4.5 3.75a3 3 0 00-3 3v.75h21v-.75a3 3 0 00-3-3h-15z" /><path fill-rule="evenodd" d="M22.5 9.75h-21v7.5a3 3 0 003 3h15a3 3 0 003-3v-7.5zm-18 3.75a.75.75 0 01.75-.75h6a.75.75 0 010 1.5h-6a.75.75 0 01-.75-.75zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" clip-rule="evenodd" /></svg>
+        <h3>Estabilidade</h3>
+        <p>Contamos com a estabilidade inabalável do nosso software</p>
+      </div>
+      <div class="care-block">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19.5 1.00098C19.792 1.001 20.0811 1.05943 20.3506 1.17188C20.6188 1.28379 20.8625 1.44719 21.0674 1.65332L22.3467 2.93262C22.5531 3.13582 22.7174 3.37758 22.8301 3.64453C22.9443 3.91523 23.0029 4.20618 23.0029 4.5C23.0029 4.79382 22.9443 5.08477 22.8301 5.35547C22.7175 5.6222 22.5519 5.8633 22.3457 6.06641L6.06738 22.3467C5.86326 22.552 5.62229 22.7174 5.35547 22.8301C5.08476 22.9444 4.79384 23.0029 4.5 23.0029C4.20622 23.0029 3.9152 22.9443 3.64453 22.8301C3.37377 22.7158 3.12783 22.5485 2.92285 22.3379L1.65234 21.0674C1.44742 20.8617 1.2837 20.6186 1.17188 20.3506C1.05943 20.081 1.00098 19.7921 1.00098 19.5C1.00098 19.2079 1.05943 18.919 1.17188 18.6494C1.28379 18.3812 1.44719 18.1375 1.65332 17.9326L17.9287 1.65723C18.1341 1.4497 18.379 1.28436 18.6484 1.17188C18.918 1.05938 19.2079 1.00098 19.5 1.00098ZM3.06348 19.3506L4.35645 20.9424C4.37505 20.9615 4.39731 20.9769 4.42188 20.9873C4.44649 20.9977 4.47328 21.0029 4.5 21.0029C4.52652 21.0029 4.55269 20.9976 4.57715 20.9873L15.585 9.99902L14 8.41406L3.06348 19.3506ZM19.5 3.00098C19.4722 3.00098 19.4446 3.00689 19.4189 3.01758C19.3934 3.02827 19.3701 3.04377 19.3506 3.06348L15.4141 7L16.999 8.58496L20.9424 4.64355C20.9615 4.62503 20.9769 4.60351 20.9873 4.57812C20.9977 4.55351 21.0029 4.52672 21.0029 4.5C21.0029 4.47328 20.9977 4.44649 20.9873 4.42188C20.9769 4.39735 20.9615 4.37503 20.9424 4.35645L19.6523 3.06738C19.63 3.04385 19.6065 3.02826 19.5811 3.01758C19.5555 3.00691 19.5277 3.001 19.5 3.00098Z" fill="currentColor"/><path d="M19 13C19.5522 13.0001 20 13.4478 20 14V15H21C21.5522 15.0001 22 15.4478 22 16C22 16.5522 21.5522 16.9999 21 17H20V18C20 18.5522 19.5522 18.9999 19 19C18.4477 19 18 18.5523 18 18V17H17C16.4477 17 16 16.5523 16 16C16 15.4477 16.4477 15 17 15H18V14C18 13.4477 18.4477 13 19 13Z" fill="currentColor"/><path d="M5 5C5.55219 5.00011 6 5.44778 6 6V7H7C7.55219 7.00011 8 7.44778 8 8C8 8.55222 7.55219 8.99989 7 9H6V10C6 10.5522 5.55219 10.9999 5 11C4.44772 11 4 10.5523 4 10V9H3C2.44772 9 2 8.55228 2 8C2 7.44772 2.44772 7 3 7H4V6C4 5.44772 4.44772 5 5 5Z" fill="currentColor"/></svg>
+        <h3>Personalize o seu jogo</h3>
+        <p>Chega de gastar com skins caras — consiga qualquer skin de graça e sem limites</p>
+      </div>
+      <div class="care-block">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.29297 13.293C4.68349 12.9024 5.31651 12.9024 5.70703 13.293L9.70703 17.293C10.0976 17.6835 10.0976 18.3165 9.70703 18.707C9.31651 19.0976 8.68349 19.0976 8.29297 18.707L7.5 17.9141L5.41406 20L5.70703 20.293C6.09756 20.6835 6.09756 21.3165 5.70703 21.707C5.31651 22.0976 4.68349 22.0976 4.29297 21.707L2.29297 19.707C1.90244 19.3165 1.90244 18.6835 2.29297 18.293C2.68349 17.9024 3.31651 17.9024 3.70703 18.293L4 18.5859L6.08594 16.5L4.29297 14.707C3.90244 14.3165 3.90244 13.6835 4.29297 13.293Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M6.09863 2.00488C6.32763 2.02757 6.54289 2.12883 6.70703 2.29297L17.5 13.0859L18.293 12.293C18.6835 11.9024 19.3165 11.9024 19.707 12.293C20.0976 12.6835 20.0976 13.3165 19.707 13.707L17.4141 16L20 18.5859L20.293 18.293C20.6835 17.9024 21.3165 17.9024 21.707 18.293C22.0976 18.6835 22.0976 19.3165 21.707 19.707L19.707 21.707C19.3165 22.0976 18.6835 22.0976 18.293 21.707C17.9024 21.3165 17.9024 20.6835 18.293 20.293L18.5859 20L16 17.4141L13.707 19.707C13.3165 20.0976 12.6835 20.0976 12.293 19.707C11.9024 19.3165 11.9024 18.6835 12.293 18.293L13.0859 17.5L2.29297 6.70703C2.10543 6.5195 2 6.26522 2 6V3C2 2.44772 2.44772 2 3 2H6L6.09863 2.00488ZM4 5.58594L14.5 16.0859L16.0859 14.5L5.58594 4H4V5.58594Z" fill="currentColor"/><path d="M21 2C21.5523 2 22 2.44772 22 3V6C22 6.26522 21.8946 6.5195 21.707 6.70703L18.207 10.207C17.8165 10.5976 17.1835 10.5976 16.793 10.207C16.4024 9.81651 16.4024 9.18349 16.793 8.79297L20 5.58594V4H18.4141L15.207 7.20703C14.8165 7.59756 14.1835 7.59756 13.793 7.20703C13.4024 6.81651 13.4024 6.18349 13.793 5.79297L17.293 2.29297C17.5442 2.08073 17.7679 2 18 2H21Z" fill="currentColor"/></svg>
+        <h3>Skins personalizadas</h3>
+        <p>Você não só pode conseguir qualquer skin no jogo, mas também pode jogar com novas skins personalizadas da nossa equipe</p>
+      </div>
+    </div>
+    <div class="section-cta">
+      <a href="/profile"><button class="btn btn-blue">Desbloquear todos os recursos</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMIZE -->
+<section class="section" id="personalize">
+  <div class="container">
+    <p class="section-title">Personalize o jogo do seu jeito</p>
+    <p class="section-sub">Nosso modificador de inventário desbloqueia possibilidades ilimitadas para personalizar o seu estilo de jogo</p>
+    <div class="image-comparison-container" id="imageComparison">
+      <img class="img-before" id="imgBefore" src="https://impact.pm/assets/img/new_landing/mask2.png?v=1779475493" alt="Antes">
+      <div class="img-after-wrapper" id="imgAfterWrapper">
+        <img class="img-after" id="imgAfter" src="https://impact.pm/assets/img/new_landing/mask1.png?v=1779475493" alt="Depois">
+      </div>
+      <div class="comparison-label label-antes">Antes</div>
+      <div class="comparison-label label-depois">Depois</div>
+      <div class="comparison-handle" id="comparisonHandle">
+        <div class="handle-line"></div>
+        <div class="handle-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8l4 4-4 4"/><path d="M6 16l-4-4 4-4"/><path d="M2 12h20"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="tab-bar" id="tabBar" style="justify-content: center;">
+      <button class="tab active" data-before="https://impact.pm/assets/img/new_landing/mask2.png?v=1779475493" data-after="https://impact.pm/assets/img/new_landing/mask1.png?v=1779475493">Wallhack bonito e personalizado</button>
+      <button class="tab" data-before="images/customize-before-1_1.webp" data-after="images/customize-after-1_1.webp">Personalização de mapa</button>
+      <button class="tab" data-before="images/customize-before-2_1.webp" data-after="images/customize-after-2_1.webp">Inventory changer</button>
+      <button class="tab" data-before="https://placehold.co/900x500/1a1a2e/ffffff?text=Granade+Helper+Antes" data-after="https://placehold.co/900x500/16213e/ffffff?text=Granade+Helper+Depois">Granade Helper</button>
+    </div>
+    <div class="customize-cta">
+      <h3>Melhore o seu jogo!</h3>
+      <p>Não precisa esperar ou hesitar! A poucos cliques da melhor maneira de melhorar o seu jogo</p>
+      <a href="/profile"><button class="btn btn-blue">Junte-se a nós!</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section">
+  <div class="container">
+    <p class="section-title">Planos de Assinatura</p>
+    <p class="section-sub">Escolha o plano perfeito para o seu estilo de jogo</p>
+    
+    <div style="display: flex; gap: 1rem; margin-top: 3rem; flex-wrap: wrap; justify-content: center;">
+      
+      <!-- Inventory Changer -->
+      <div class="dark-price-card" style="flex: 1 1 250px; max-width: 300px;">
+        <div class="price-card-inner">
+          <p class="price-name" style="font-size: 1.125rem; font-weight: 500;">Inventory Changer</p>
+          <p class="price-desc" style="margin-top: 4px;">Focado apenas nas skins</p>
+          <ul class="price-features" style="color: #fff; margin-top: 20px;">
+            <li>Modificador de Inventário</li>
+            <li class="blurred">Visuais / Wallhack</li>
+            <li class="blurred">Aimbot Legítimo</li>
+          </ul>
+        </div>
+        <div class="price-amount" style="color: #fff; padding: 12px; font-size: 32px; font-weight: 500;">$2 <span style="font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.6);">/ 14 dias</span></div>
+        <a href="/profile"><button class="btn btn-dark btn-full">Selecionar</button></a>
+      </div>
+
+      <!-- Wall + Changer -->
+      <div class="dark-price-card featured-blue" style="flex: 1 1 250px; max-width: 300px; border-color: rgb(59,130,246);">
+        <span class="price-badge blue" style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 4px 12px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; color: #fff; background: rgb(59,130,246);">Mais popular</span>
+        <div class="price-card-inner">
+          <p class="price-name" style="font-size: 1.125rem; font-weight: 500;">Wall + Changer</p>
+          <p class="price-desc" style="margin-top: 4px;">O plano mais equilibrado</p>
+          <ul class="price-features" style="color: #fff; margin-top: 20px;">
+            <li>Modificador de Inventário</li>
+            <li>Visuais / Wallhack</li>
+            <li class="blurred">Aimbot Legítimo</li>
+          </ul>
+        </div>
+        <div class="price-amount" style="color: #fff; padding: 12px; font-size: 32px; font-weight: 500;">$3 <span style="font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.6);">/ 30 dias</span></div>
+        <a href="/profile"><button class="btn btn-blue btn-full">Selecionar</button></a>
+      </div>
+
+      <!-- Wall + Aim -->
+      <div class="dark-price-card" style="flex: 1 1 250px; max-width: 300px;">
+        <div class="price-card-inner">
+          <p class="price-name" style="font-size: 1.125rem; font-weight: 500;">Wall + Aim</p>
+          <p class="price-desc" style="margin-top: 4px;">Vantagem competitiva</p>
+          <ul class="price-features" style="color: #fff; margin-top: 20px;">
+            <li class="blurred">Modificador de Inventário</li>
+            <li>Visuais / Wallhack</li>
+            <li>Aimbot Legítimo</li>
+          </ul>
+        </div>
+        <div class="price-amount" style="color: #fff; padding: 12px; font-size: 32px; font-weight: 500;">$5 <span style="font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.6);">/ 30 dias</span></div>
+        <a href="/profile"><button class="btn btn-dark btn-full">Selecionar</button></a>
+      </div>
+
+      <!-- Premium -->
+      <div class="dark-price-card featured-blue" style="flex: 1 1 250px; max-width: 300px; border-color: rgb(59,130,246);">
+        <span class="price-badge blue" style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 4px 12px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; color: #fff; background: rgb(59,130,246);">Máxima economia</span>
+        <div class="price-card-inner">
+          <p class="price-name" style="font-size: 1.125rem; font-weight: 500;">Premium (todas as funções)</p>
+          <p class="price-desc" style="margin-top: 4px;">Acesso total VIP</p>
+          <ul class="price-features" style="color: #fff; margin-top: 20px;">
+            <li>Modificador de Inventário</li>
+            <li>Visuais / Wallhack</li>
+            <li>Aimbot Legítimo</li>
+            <li>Todos os recursos VIP</li>
+          </ul>
+        </div>
+        <div class="price-amount" style="color: #fff; padding: 12px; font-size: 32px; font-weight: 500;">$15 <span style="font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.6);">/ Vitalício</span></div>
+        <a href="/profile"><button class="btn btn-blue btn-full">Selecionar</button></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DARK SECTION -->
+<div class="dark-divider"></div>
+<div class="dark-section">
+  <div class="dark-inner container">
+    <div class="dark-headline">
+      <span>Mas tem algo que</span><br>
+      <span>escondemos de você</span>
+    </div>
+
+    <div style="margin-top:4rem;">
+      <p class="section-title" style="color:#fff;">Que funcionalidade nós escondemos?</p>
+      <p class="section-sub" style="color:rgba(255,255,255,0.6);">Exatamente aquela que permite a você manter uma vantagem sobre qualquer oponente</p>
+      <div class="feature-rows">
+        <div class="feature-row">
+          <div class="feature-card reverse">
+            <img src="images/card1.png" alt="Informações na Tela">
+            <div class="feature-text">
+              <h3>Informações na Tela</h3>
+              <p>Todas as informações críticas estarão facilmente acessíveis. De visualização de jogadores a cronômetros de bomba e até caixas de galinhas.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <img src="images/card2.png" alt="Recursos Semi-Rage">
+            <div class="feature-text">
+              <h3>Recursos Semi-Rage</h3>
+              <p>Ganhe uma vantagem notável. Nossos recursos são projetados para dominar efetivamente, mas você decide quão agressivamente quer jogar.</p>
+            </div>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-card reverse">
+            <img src="images/card3.png" alt="Aimbot Legítimo">
+            <div class="feature-text">
+              <h3>Aimbot Legítimo</h3>
+              <p>Um recurso que ajuda você a mirar com mais precisão, imitando movimentos naturais de jogadores. Jogue de uma forma que pareça a mais realista possível para evitar suspeitas.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <img src="images/card4.png" alt="Outros Recursos">
+            <div class="feature-text">
+              <h3>Outros Recursos</h3>
+              <p>Nosso software não se limita a visuais e aimbot. Existem vários recursos de suporte, desde aceitar partidas automaticamente até auto-bunnyhop.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:4rem;font-size:1rem;max-width:480px;margin-left:auto;margin-right:auto;">
+        <span style="color:#fff;">E muito mais.</span>
+        <span style="color:rgba(255,255,255,0.6);"> Nós cobrimos os recursos principais, mas não se esqueça de que também temos o lado bom =)</span>
+      </p>
+    </div>
+
+    <!-- FAQ -->
+    <div style="margin-top:4rem;">
+      <p class="section-title" style="color:#fff;">Respondendo às Suas Perguntas</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <p>Quais vantagens no jogo eu terei?</p>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6.7071 15.707C6.31658 16.0976 5.68357 16.0976 5.29304 15.707C4.90259 15.3165 4.90254 14.6835 5.29304 14.293L11.293 8.29298C11.6835 7.90248 12.3166 7.90253 12.7071 8.29298L18.7071 14.293C19.0976 14.6835 19.0976 15.3165 18.7071 15.707C18.3166 16.0976 17.6836 16.0976 17.293 15.707L12.0001 10.4141L6.7071 15.707Z" fill="currentColor"/></svg>
+          </div>
+          <div class="faq-body"><p>With Impact External you get ESP (player visuals, bomb timer), Aimbot Legítimo for natural-looking aim assistance, triggerbot, semi-rage features, and auto-bunnyhop — all designed to give you a real edge while staying under the radar.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <p>Qual é o risco de ser banido?</p>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6.7071 15.707C6.31658 16.0976 5.68357 16.0976 5.29304 15.707C4.90259 15.3165 4.90254 14.6835 5.29304 14.293L11.293 8.29298C11.6835 7.90248 12.3166 7.90253 12.7071 8.29298L18.7071 14.293C19.0976 14.6835 19.0976 15.3165 18.7071 15.707C18.3166 16.0976 17.6836 16.0976 17.293 15.707L12.0001 10.4141L6.7071 15.707Z" fill="currentColor"/></svg>
+          </div>
+          <div class="faq-body"><p>Nós usamos tecnologia de proteção de ponta. Com mais de 8.000 usuários e operação consistente desde 2025, nossa equipe atualiza continuamente nossos métodos anti-detecção para manter sua conta segura.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-header" onclick="toggleFaq(this)">
+            <p>É fácil de usar para iniciantes?</p>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6.7071 15.707C6.31658 16.0976 5.68357 16.0976 5.29304 15.707C4.90259 15.3165 4.90254 14.6835 5.29304 14.293L11.293 8.29298C11.6835 7.90248 12.3166 7.90253 12.7071 8.29298L18.7071 14.293C19.0976 14.6835 19.0976 15.3165 18.7071 15.707C18.3166 16.0976 17.6836 16.0976 17.293 15.707L12.0001 10.4141L6.7071 15.707Z" fill="currentColor"/></svg>
+          </div>
+          <div class="faq-body"><p>Absolutamente! O Impact foi projetado pensando na simplicidade. Nossa interface amigável torna a instalação e configuração diretas até mesmo para usuários de primeira viagem. O suporte está disponível 24/7 se você precisar de ajuda.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <p class="logo-text"><span>impact</span><span>.pm</span></p>
+      <p>2026</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <p class="footer-col-title">PARA USUÁRIOS</p>
+        <a href="#">Fórum</a>
+        <a href="#">Comprar</a>
+        <a href="#">Suporte</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">CONTATOS</p>
+        <a href="/docs/distributors">Revendedores Oficiais</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">SOCIAL</p>
+        <a href="https://youtube.com" target="_blank">YouTube</a>
+        <a href="https://discord.gg/sPDwj5EAwT" target="_blank">Discord</a>
+        <a href="https://www.tiktok.com/@impactverse" target="_blank">TikTok</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Image Comparison Slider & Tabs
+const container = document.getElementById('imageComparison');
+const tabs = document.querySelectorAll('.tab');
+const imgBefore = document.getElementById('imgBefore');
+const imgAfter = document.getElementById('imgAfter');
+const overlayImg = document.getElementById('imgAfterWrapper');
+const dividerHandle = document.getElementById('comparisonHandle');
+
+if (container && overlayImg && dividerHandle) {
+  let isDragging = false;
+
+  container.addEventListener('mousedown', () => isDragging = true);
+  document.addEventListener('mouseup', () => isDragging = false);
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const rect = container.getBoundingClientRect();
+    let pct = (e.clientX - rect.left) / rect.width * 100;
+    pct = Math.min(Math.max(pct, 0), 100);
+    overlayImg.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    dividerHandle.style.left = pct + '%';
+  });
+
+  container.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    const rect = container.getBoundingClientRect();
+    let pct = (e.touches[0].clientX - rect.left) / rect.width * 100;
+    pct = Math.min(Math.max(pct, 0), 100);
+    overlayImg.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    dividerHandle.style.left = pct + '%';
+  }, { passive: false });
+}
+
+if (tabs.length) {
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      imgBefore.src = tab.dataset.before;
+      imgAfter.src = tab.dataset.after;
+      if (overlayImg && dividerHandle) {
+        overlayImg.style.clipPath = `inset(0 50% 0 0)`;
+        dividerHandle.style.left = '50%';
+      }
+    });
+  });
+}
+
+// FAQ toggle
+function toggleFaq(header) {
+  const item = header.closest('.faq-item');
+  item.classList.toggle('open');
+}
+</script>
+
+
+<!-- SCRIPT DE TRANSIÇÃO DO CABEÇALHO -->
+<script>
+  document.addEventListener('scroll', function() {
+    const darkSection = document.querySelector('.dark-divider'); // Use divider as the threshold
+    const header = document.querySelector('header');
+    if (darkSection && header) {
+      const rect = darkSection.getBoundingClientRect();
+      // When the top of the dark divider hits the bottom of the header
+      if (rect.top <= header.offsetHeight) {
+        header.classList.add('dark-mode');
+      } else {
+        header.classList.remove('dark-mode');
+      }
+    }
+  });
+</script>
+
+<!-- SCRIPT DE ANIMAÇÃO DO TÍTULO DA ABA -->
+<script>
+  (function() {
+    const titleText = "impact.pm";
+    let frames = [];
+    // Typing forward
+    for(let i=1; i<=titleText.length; i++) {
+        frames.push(titleText.substring(0, i));
+    }
+    // Pause at full text
+    frames.push("impact.pm", "impact.pm", "impact.pm");
+    // Deleting backward
+    for(let i=titleText.length-1; i>=1; i--) {
+        frames.push(titleText.substring(0, i));
+    }
+    // Pause at empty (or just one letter)
+    frames.push("i", "i");
+    
+    let frameIndex = 0;
+    setInterval(() => {
+      document.title = frames[frameIndex] + (frameIndex % 2 === 0 ? "|" : ""); // Add a blinking cursor effect
+      frameIndex = (frameIndex + 1) % frames.length;
+    }, 250);
+  })();
+</script>
+
+<button id="themeToggle" style="
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, background 0.2s;
+" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg id="themeIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-theme');
+    document.documentElement.classList.toggle('dark-theme');
+    
+    if (document.body.classList.contains('dark-theme')) {
+      themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      themeToggle.style.background = '#1e293b';
+      themeToggle.style.boxShadow = '0 4px 14px rgba(0,0,0,0.4)';
+    } else {
+      themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      themeToggle.style.background = '#2563eb';
+      themeToggle.style.boxShadow = '0 4px 14px rgba(37, 99, 235, 0.4)';
+    }
+  });
+</script>
+</body>
+
+
+
+</html>
